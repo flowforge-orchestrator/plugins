@@ -17,8 +17,7 @@
     "caldav",
     "rag",
     "execution",
-    "cli-agent",
-    "document-rules"
+    "cli-agent"
   ],
   "overrides": {
     "@kosolapus/plugin-ts-sdk": "0.0.10"
