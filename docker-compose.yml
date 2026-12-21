@@ -40,6 +40,9 @@ services:
       PLUGIN_TCP_PORT: ${TELEGRAM_EXECUTOR_TCP_PORT:-9400}
       EXECUTOR_TCP_PORT: ${TELEGRAM_EXECUTOR_TCP_PORT:-9400}
       PORT: ${TELEGRAM_EXECUTOR_TCP_PORT:-9400}
+      TELEGRAM_HISTORY_PATH: /data/history.sqlite
+    volumes:
+      - telegram_history:/data
 
   jira:
     build:
@@ -215,6 +218,9 @@ services:
       PLUGIN_TCP_PORT: ${EXECUTION_EXECUTOR_TCP_PORT:-9415}
       EXECUTOR_TCP_PORT: ${EXECUTION_EXECUTOR_TCP_PORT:-9415}
       PORT: ${EXECUTION_EXECUTOR_TCP_PORT:-9415}
+
+volumes:
+  telegram_history:
 
 # Full RAG stack with stores: use compose.rag.yml (preferred for local demo).
 
