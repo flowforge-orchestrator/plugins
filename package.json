@@ -15,7 +15,9 @@
     "redmine",
     "llm",
     "caldav",
-    "rag"
+    "rag",
+    "execution",
+    "cli-agent"
   ],
   "overrides": {
     "@kosolapus/plugin-ts-sdk": "0.0.10"
