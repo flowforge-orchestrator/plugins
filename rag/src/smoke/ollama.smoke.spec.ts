@@ -16,7 +16,10 @@ import { RagRelationExtractExecutor } from '../relation/extract/executor';
 import { RagIndexWriteExecutor } from '../corpus-index/write/executor';
 import { RagSearchQueryExecutor } from '../search/query/executor';
 import { RagAgentTurnExecutor } from '../agent/turn/executor';
-import type { ExecContext } from '@kosolapus/plugin-ts-sdk';
+import {
+  UnavailableStepFiles,
+  type ExecContext,
+} from '@kosolapus/plugin-ts-sdk';
 
 const enabled = process.env.RUN_OLLAMA_SMOKE === '1';
 const maybeDescribe = enabled ? describe : describe.skip;
@@ -41,6 +44,7 @@ function ctx<I>(inputs: I): ExecContext<I> {
     runId: 'smoke',
     inputs,
     outputs: [],
+    files: new UnavailableStepFiles(),
     logger: {
       debug: () => undefined,
       info: () => undefined,
@@ -276,13 +280,14 @@ maybeDescribe('ollama smoke executors', () => {
   it('plugin.rag.agent.turn', async () => {
     const out = await new RagAgentTurnExecutor().execute(
       ctx({
-        message: 'Какой срок оплаты?',
+        userPrompt: 'Какой срок оплаты?',
         collectionId: COLLECTION,
         observations: hits as never,
         apiKey: API_KEY,
       }),
     );
-    expect(['search', 'answer']).toContain(out.action);
-    console.log('agent.turn ok', out.action, out.answer?.slice(0, 120));
+    const actions = fromJsonPort<unknown[]>(out.actions, []);
+    expect(actions.length > 0 || out.answer.length > 0).toBe(true);
+    console.log('agent.turn ok', out.actions, out.answer.slice(0, 120));
   });
 });

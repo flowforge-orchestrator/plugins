@@ -32,6 +32,8 @@ services:
       PLUGIN_CONTROL_PLANE_KEY: ${PLUGIN_CONTROL_PLANE_KEY:-demo-internal-key}
       PLUGIN_MANAGER_INGRESS_TOKEN: ${PLUGIN_MANAGER_INGRESS_TOKEN:-demo-plugin-ingress}
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:8080}
+      # Адрес, по которому плагины из этой сети читают и сохраняют файлы (ctx.files).
+      FILE_SERVICE_PLUGIN_URL: http://demo:3014
       AUTH_PROVIDER: ${AUTH_PROVIDER:-null}
       ENTITLEMENT_PROVIDER: ${ENTITLEMENT_PROVIDER:-allow-all}
       SECRET_BACKEND: ${SECRET_BACKEND:-local}

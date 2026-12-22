@@ -21,11 +21,14 @@ process.env.RAG_DATA_DIR =
 
 const API_KEY = process.env.OLLAMA_API_KEY || 'ollama';
 
+const { UnavailableStepFiles } = require('@kosolapus/plugin-ts-sdk');
+
 function ctx(inputs) {
   return {
     runId: 'smoke',
     inputs,
     outputs: [],
+    files: new UnavailableStepFiles(),
     logger: {
       debug: () => undefined,
       info: (...a) => console.log('[info]', ...a),

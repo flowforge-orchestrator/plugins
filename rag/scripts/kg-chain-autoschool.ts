@@ -22,7 +22,10 @@ import { RagEntityResolveExecutor } from '../src/entity/resolve/executor';
 import { RagRelationExtractExecutor } from '../src/relation/extract/executor';
 import { RagIndexWriteExecutor } from '../src/corpus-index/write/executor';
 import { OpenAiCompatibleLlmJson } from '../src/adapters/openai-llm-json';
-import type { ExecContext } from '@kosolapus/plugin-ts-sdk';
+import {
+  UnavailableStepFiles,
+  type ExecContext,
+} from '@kosolapus/plugin-ts-sdk';
 import {
   emptySchema,
   type CanonicalEntity,
@@ -68,6 +71,7 @@ function ctx<I>(inputs: I): ExecContext<I> {
     runId: RUN_ID,
     inputs,
     outputs: [],
+    files: new UnavailableStepFiles(),
     logger: {
       debug: () => undefined,
       info: () => undefined,

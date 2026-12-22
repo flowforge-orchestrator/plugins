@@ -22,7 +22,7 @@
     "test": "node --import tsx --test src/execution-manifest.builder.spec.ts src/execution/*.spec.ts"
   },
   "dependencies": {
-    "@kosolapus/plugin-ts-sdk": "0.0.10",
+    "@kosolapus/plugin-ts-sdk": "0.0.11",
     "@nestjs/common": "^11.0.1",
     "@nestjs/core": "^11.0.1",
     "@nestjs/microservices": "^11.1.12",
@@ -41,7 +41,7 @@
     "typescript": "^5.7.0"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "nodemonConfig": {
     "watch": ["src"],
