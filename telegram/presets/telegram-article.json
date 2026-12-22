@@ -32,10 +32,11 @@
           },
           "config": [
             {
-              "name": "prompt",
+              "name": "text",
               "type": "string",
-              "isPort": true,
-              "canBePort": true,
+              "defaultValue": "На какую тему составить контент-план?",
+              "isPort": false,
+              "canBePort": false,
               "isPrimary": true,
               "isRequired": true
             }
@@ -111,10 +112,11 @@
           },
           "config": [
             {
-              "name": "prompt",
+              "name": "text",
               "type": "string",
-              "isPort": true,
-              "canBePort": true,
+              "defaultValue": "О чём написать статью?",
+              "isPort": false,
+              "canBePort": false,
               "isPrimary": true,
               "isRequired": true
             }
@@ -220,10 +222,11 @@
           },
           "config": [
             {
-              "name": "prompt",
+              "name": "text",
               "type": "string",
-              "isPort": true,
-              "canBePort": true,
+              "defaultValue": "Какой текст опубликовать в канале?",
+              "isPort": false,
+              "canBePort": false,
               "isPrimary": true,
               "isRequired": true
             }
