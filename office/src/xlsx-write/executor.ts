@@ -27,7 +27,9 @@ function resolvePath(basePath: string, relativePath: string): string {
 }
 
 class InputDto {
+  // Без явного типа SDK приводит каждую строку к типу поля — Array.
   @IsArray()
+  @Type(() => Object)
   @FieldDecorator({
     type: 'keyvalue',
     label: 'Строки',
