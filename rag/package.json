@@ -29,7 +29,7 @@
     "test": "node ../node_modules/jest/bin/jest.js --config jest.config.cjs"
   },
   "dependencies": {
-    "@kosolapus/plugin-ts-sdk": "0.0.10",
+    "@kosolapus/plugin-ts-sdk": "0.0.11",
     "@nestjs/common": "^11.0.1",
     "@nestjs/core": "^11.0.1",
     "@nestjs/microservices": "^11.1.12",
@@ -53,7 +53,7 @@
     "vue": "^3.5.13"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "nodemonConfig": {
     "watch": ["src", "ui"],

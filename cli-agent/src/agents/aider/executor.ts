@@ -4,6 +4,7 @@ import {
   CliAgentOutputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { aiderAdapter } from './adapter';
 
@@ -20,6 +21,10 @@ import { aiderAdapter } from './adapter';
 })
 export class AiderCliAgentExecutor {
   execute(ctx: ExecContext<CliAgentInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(aiderAdapter, ctx.inputs);
+    return executeCliAgent(
+      aiderAdapter,
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }

@@ -32,6 +32,7 @@ grep @kosolapus/plugin-ts-sdk example-plugin/package.json
 
 - Published npm version matches `dependencies` in new package and host workspace `overrides` (if present).
 - Lockfile resolves `@kosolapus/plugin-ts-sdk` from registry only.
+- This skill describes SDK **0.0.11**: Node 24+, NestJS 11, `class-validator` ^0.14. Steps come from the platform queue; file content goes through `ctx.files`.
 
 ## Implementation
 
@@ -41,7 +42,7 @@ grep @kosolapus/plugin-ts-sdk example-plugin/package.json
 4. Add **`README.md`** in plugin root — [reference.md](reference.md#plugin-readme).
 5. One `help.md` per executor.
 6. Wire `*PublicationBatchSource`, `*ManifestBuilder`, `AppModule` from [example-plugin/src/](example-plugin/src/).
-7. Unit tests: `*.logic.ts` + `*.executor.spec.ts` (see `echo.*`).
+7. Unit tests: `*.logic.ts` + `*.executor.spec.ts` (see `echo.*`, `gzip.*`).
 8. `npm run build` and `npm test` in plugin directory.
 
 **Note:** `example-plugin/` is not in workspace `package.json`. Test: `npm install && npm run build && npm test` inside `example-plugin/`.
@@ -54,12 +55,15 @@ grep @kosolapus/plugin-ts-sdk example-plugin/package.json
 - One `OutputDto` field per output port
 - `executors[]` lists `nodeType` only; transport in `@Executor` + batch pull
 - Secrets: `FieldDecorator` `type: 'ref'` + `secretKind`
+- Files: `type: 'file'` port holds a `FileRef`; read and save through `ctx.files` — [reference.md](reference.md#files)
+- Pass `ctx.abortSignal` to `fetch`, child processes and containers — [reference.md](reference.md#step-queue-and-cancellation)
+- Heavy steps: set `concurrency` in `BULK_EXECUTOR_ROUTER_OPTIONS`
 - Publication wiring from example-plugin
 - Static, forms, widgets from [custom-ui/](example-plugin/src/patterns/custom-ui/) (preferred) or legacy stubs in `static-ui/`, `widget/`
 - **`README.md`** in plugin root (purpose, nodes, editor config, developer section)
 - UI bundles: **`export default`** Vue component; build must verify (`build-ui.script.fragment.mjs`)
 
-**Platform limits (plugins that upload files via API):**
+**Platform limits (only plugins that upload files via the platform API instead of `ctx.files`):**
 
 - `PAYLOAD_LIMIT` on **api** — max JSON body (`/internal/diagram/.../files` with base64)
 - `FILE_MAX_SIZE_MB` on **file-service** — max stored blob
@@ -71,6 +75,7 @@ grep @kosolapus/plugin-ts-sdk example-plugin/package.json
 - Single `output`/`result`/`data` blob when API is structured
 - Presets inside `PluginManifestRequestV2`
 - Secrets in manifest `variables`
+- Reading file content from the input (`ctx.inputs.file.data`) or returning it as base64 when a `file` port fits
 - Commit `.env`, secrets, throwaway plugins
 
 ## Custom UI (forms, widgets, islands)

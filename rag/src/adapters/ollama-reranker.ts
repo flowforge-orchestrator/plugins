@@ -1,4 +1,5 @@
 import type { SearchHit } from '../contracts/types';
+import { anySignal } from '../internal/any-signal';
 import { noteChatLlm, usageFromLlmPayload } from '../internal/chat-metrics';
 import { loadRagRuntimeConfig } from '../internal/env-config';
 import type { Reranker } from '../internal/interfaces';
@@ -27,6 +28,7 @@ export class OllamaReranker implements Reranker {
     systemPrompt: string;
     userPrompt: string;
     runId?: string;
+    signal?: AbortSignal;
   }): Promise<unknown> {
     const cfg = loadRagRuntimeConfig();
     const root = ollamaRoot(cfg.rerankBaseUrl || cfg.llmBaseUrl);
@@ -34,13 +36,14 @@ export class OllamaReranker implements Reranker {
     const timeoutMs = Number(process.env.RERANK_TIMEOUT_MS ?? '120000');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const signal = anySignal(controller.signal, input.signal);
     try {
       const native = await this.tryNativeRerank({
         root,
         model,
         query: input.query,
         hits: input.hits,
-        signal: controller.signal,
+        signal,
       });
       if (native) return native;
 
@@ -52,7 +55,7 @@ export class OllamaReranker implements Reranker {
         systemPrompt: input.systemPrompt,
         userPrompt: input.userPrompt,
         runId: input.runId,
-        signal: controller.signal,
+        signal,
       });
     } finally {
       clearTimeout(timer);

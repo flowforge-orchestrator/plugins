@@ -113,7 +113,11 @@ export class RedmineUpdateWikiPageExecutor {
     const { baseUrl, apiKey, projectId, pageName, text, comments, version } =
       ctx.inputs;
 
-    const client = new RedmineClient({ baseUrl, apiKey });
+    const client = new RedmineClient({
+      baseUrl,
+      apiKey,
+      signal: ctx.abortSignal,
+    });
 
     const body: Record<string, unknown> = { text };
     if (comments !== undefined) body.comments = comments;

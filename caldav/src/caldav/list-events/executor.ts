@@ -111,6 +111,7 @@ export class CaldavListEventsExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     const client = caldavFromInputs(
       resolveCaldavConfig(ctx.inputs as unknown as Record<string, unknown>),
+      ctx.abortSignal,
     );
     const events = await client.listEvents({
       startIso: ctx.inputs.startDate,

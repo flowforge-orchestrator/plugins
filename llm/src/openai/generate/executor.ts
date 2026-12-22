@@ -131,6 +131,7 @@ export class OpenAIHttpService {
     systemPrompt: string;
     userPrompt: string;
     apiKey: string;
+    signal?: AbortSignal;
   }): Promise<{
     text: string;
     rawText: string;
@@ -181,6 +182,7 @@ export class OpenAIHttpService {
       method: 'POST',
       headers,
       body: JSON.stringify(body),
+      signal: params.signal,
     });
 
     if (!res.ok) {
@@ -262,6 +264,7 @@ export class LlmOpenAiGenerateExecutor {
       userPrompt,
       model,
       apiKey,
+      signal: ctx.abortSignal,
     });
 
     // "key -> value" resolver map

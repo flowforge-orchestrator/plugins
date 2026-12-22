@@ -19,10 +19,13 @@ export class TextDocumentParser implements DocumentParser {
     documentText?: string;
     documentUrl?: string;
     docId: string;
+    signal?: AbortSignal;
   }): Promise<{ blocks: DocBlock[]; pageCoverage: number }> {
     let text = input.documentText?.trim() ?? '';
     if (!text && input.documentUrl) {
-      const res = await fetch(input.documentUrl);
+      const res = await fetch(input.documentUrl, {
+        signal: input.signal,
+      });
       if (!res.ok) {
         throw new Error(
           `Failed to fetch documentUrl: HTTP ${res.status}`,

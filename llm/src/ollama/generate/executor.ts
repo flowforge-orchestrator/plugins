@@ -117,6 +117,7 @@ export class LlmOllamaGenerateExecutor {
       model,
       systemPrompt,
       userPrompt,
+      signal: ctx.abortSignal,
     });
 
     const resolvers: Record<string, () => unknown> = {

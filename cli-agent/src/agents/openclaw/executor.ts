@@ -4,6 +4,7 @@ import {
   CliAgentOutputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { openclawAdapter } from './adapter';
 
@@ -20,6 +21,10 @@ import { openclawAdapter } from './adapter';
 })
 export class OpenclawCliAgentExecutor {
   execute(ctx: ExecContext<CliAgentInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(openclawAdapter, ctx.inputs);
+    return executeCliAgent(
+      openclawAdapter,
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }

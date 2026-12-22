@@ -155,7 +155,11 @@ export class RedmineCreateIssueExecutor {
       assignedToId,
     } = ctx.inputs;
 
-    const client = new RedmineClient({ baseUrl, apiKey });
+    const client = new RedmineClient({
+      baseUrl,
+      apiKey,
+      signal: ctx.abortSignal,
+    });
 
     const body = {
       issue: {

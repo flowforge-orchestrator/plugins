@@ -117,6 +117,7 @@ export class RagRelationExtractExecutor {
       }>;
     }>({
       apiKey: ctx.inputs.apiKey,
+      signal: ctx.abortSignal,
       systemPrompt:
         'Extract up to 8 relations. Return JSON {"relations":[{"typeId","fromEntityId|fromLabel","toEntityId|toLabel","chunkId","evidence"}]}. Use only provided relationTypes and entities.',
       userPrompt: JSON.stringify(

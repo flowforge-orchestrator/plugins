@@ -157,7 +157,11 @@ export class RedmineUpdateIssueExecutor {
       notes,
     } = ctx.inputs;
 
-    const client = new RedmineClient({ baseUrl, apiKey });
+    const client = new RedmineClient({
+      baseUrl,
+      apiKey,
+      signal: ctx.abortSignal,
+    });
 
     const body: Record<string, unknown> = {};
     if (subject !== undefined) body.subject = subject;

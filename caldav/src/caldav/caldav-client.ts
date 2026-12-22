@@ -24,7 +24,10 @@ function calendarDisplayName(cal: DAVCalendar): string {
 }
 
 export class CaldavClient {
-  constructor(private readonly config: CaldavConnectionConfig) {}
+  constructor(
+    private readonly config: CaldavConnectionConfig,
+    private readonly signal?: AbortSignal,
+  ) {}
 
   private async dav() {
     return createDAVClient({
@@ -35,6 +38,7 @@ export class CaldavClient {
       },
       authMethod: 'Basic',
       defaultAccountType: 'caldav',
+      fetchOptions: this.signal ? { signal: this.signal } : undefined,
     });
   }
 
@@ -268,10 +272,14 @@ export class CaldavClient {
 
 export function caldavFromInputs(
   inputs: CaldavConnectionConfig,
+  signal?: AbortSignal,
 ): CaldavClient {
-  return new CaldavClient({
-    caldavUrl: inputs.caldavUrl,
-    username: inputs.username,
-    password: inputs.password,
-  });
+  return new CaldavClient(
+    {
+      caldavUrl: inputs.caldavUrl,
+      username: inputs.username,
+      password: inputs.password,
+    },
+    signal,
+  );
 }

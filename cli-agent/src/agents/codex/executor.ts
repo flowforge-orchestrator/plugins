@@ -4,6 +4,7 @@ import {
   CodexInputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { codexAdapter } from './adapter';
 
@@ -20,6 +21,10 @@ import { codexAdapter } from './adapter';
 })
 export class CodexCliAgentExecutor {
   execute(ctx: ExecContext<CodexInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(codexAdapter, ctx.inputs);
+    return executeCliAgent(
+      codexAdapter,
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }

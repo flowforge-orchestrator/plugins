@@ -143,13 +143,19 @@ export class A2aSession {
     return rec && !SETTLED.has(rec.state) ? rec.id : undefined;
   }
 
-  async run(orchestrator: string, task: string): Promise<A2aRunResult> {
+  /** `signal` cancels the whole team: every running agent container is killed. */
+  async run(
+    orchestrator: string,
+    task: string,
+    signal?: AbortSignal,
+  ): Promise<A2aRunResult> {
+    signal?.throwIfAborted();
     const budget = setTimeout(() => {
       this.budgetExceeded = true;
-      for (const rec of this.agents.values()) {
-        if (rec.parentId === null) this.cancel(rec, 'budget exceeded');
-      }
+      this.cancelTeam('budget exceeded');
     }, this.limits.budgetMs);
+    const stop = () => this.cancelTeam('step cancelled');
+    signal?.addEventListener('abort', stop, { once: true });
     try {
       const root = this.startAgent(
         { name: ORCHESTRATOR_ROLE, agent: orchestrator, description: '' },
@@ -166,6 +172,7 @@ export class A2aSession {
       };
     } finally {
       clearTimeout(budget);
+      signal?.removeEventListener('abort', stop);
       this.byToken.clear();
     }
   }
@@ -354,6 +361,12 @@ export class A2aSession {
       if (!SETTLED.has(child.state)) this.cancel(child, `parent ${rec.id} finished`);
     }
     this.notify(rec);
+  }
+
+  private cancelTeam(reason: string): void {
+    for (const rec of this.agents.values()) {
+      if (rec.parentId === null) this.cancel(rec, reason);
+    }
   }
 
   private cancel(rec: AgentRecord, reason: string): void {

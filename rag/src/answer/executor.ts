@@ -87,6 +87,7 @@ export class RagAnswerExecutor {
     const history = normalizeHistory(ctx.inputs.history);
     const payload = await services.llm.completeJson<unknown>({
       apiKey: ctx.inputs.apiKey ?? '',
+      signal: ctx.abortSignal,
       systemPrompt: buildAnswerSystemPrompt(),
       userPrompt: buildAnswerUserPrompt({
         message: ctx.inputs.message,

@@ -17,7 +17,8 @@ describe('toCalDavTime', () => {
     );
   });
 
-  it('converts unqualified input to UTC Z', () => {
+  it('reads unqualified input in the process time zone', () => {
+    process.env.TZ = 'Europe/Moscow';
     assert.equal(
       toCalDavTime('2026-06-04T12:30:00'),
       '20260604T093000Z',

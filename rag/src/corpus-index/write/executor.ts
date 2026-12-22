@@ -137,6 +137,7 @@ export class RagIndexWriteExecutor {
     const embedded = await services.embedder.embed(
       chunks.map((c) => c.text),
       ctx.inputs.embeddingApiKey,
+      ctx.abortSignal,
     );
     const vectorStats = await services.vectors.upsertChunks({
       collectionId: ctx.inputs.collectionId,

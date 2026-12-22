@@ -11,7 +11,10 @@ import { RagExtractExecutor } from '../src/extract/executor';
 import { RagChunkExecutor } from '../src/chunk/executor';
 import { RagIndexWriteExecutor } from '../src/corpus-index/write/executor';
 import { RagSearchQueryExecutor } from '../src/search/query/executor';
-import type { ExecContext } from '@kosolapus/plugin-ts-sdk';
+import {
+  UnavailableStepFiles,
+  type ExecContext,
+} from '@kosolapus/plugin-ts-sdk';
 import type { OntologySchema, RagChunk, SearchHit } from '../src/contracts/types';
 
 const API_KEY = process.env.OLLAMA_API_KEY || 'ollama';
@@ -109,6 +112,7 @@ function ctx<I>(inputs: I): ExecContext<I> {
     runId: RUN_ID,
     inputs,
     outputs: [],
+    files: new UnavailableStepFiles(),
     logger: {
       debug: () => undefined,
       info: () => undefined,

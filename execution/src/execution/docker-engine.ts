@@ -5,8 +5,15 @@ import { clipOutput } from './limits';
 
 const SOCKET = process.env.DOCKER_SOCKET?.trim() || '/var/run/docker.sock';
 
-export async function runContainer(spec: ContainerSpec, timeoutMs: number): Promise<DockerResult> {
+/** Abort kills the running container. */
+export async function runContainer(
+  spec: ContainerSpec,
+  timeoutMs: number,
+  signal?: AbortSignal,
+): Promise<DockerResult> {
+  signal?.throwIfAborted();
   await ensureImage(spec.image);
+  signal?.throwIfAborted();
   const created = await dockerJson<{ Id?: string }>('POST', '/containers/create', {
     Image: spec.image,
     Cmd: spec.command.length > 0 ? [...spec.command] : undefined,
@@ -17,7 +24,12 @@ export async function runContainer(spec: ContainerSpec, timeoutMs: number): Prom
   if (created.status >= 300 || !id) {
     throw new Error(`docker create failed: ${created.status} ${created.raw.slice(0, 300)}`);
   }
+  const kill = () => {
+    void dockerRaw('POST', `/containers/${id}/kill`).catch(() => undefined);
+  };
+  signal?.addEventListener('abort', kill, { once: true });
   try {
+    signal?.throwIfAborted();
     const started = await dockerJson('POST', `/containers/${id}/start`);
     if (started.status >= 300 && started.status !== 304) {
       throw new Error(`docker start failed: ${started.status} ${started.raw.slice(0, 300)}`);
@@ -36,6 +48,7 @@ export async function runContainer(spec: ContainerSpec, timeoutMs: number): Prom
       stderr: clipOutput(streams.stderr),
     };
   } finally {
+    signal?.removeEventListener('abort', kill);
     await dockerRaw('DELETE', `/containers/${id}?force=1`).catch(() => undefined);
   }
 }

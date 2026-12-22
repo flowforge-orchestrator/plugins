@@ -95,6 +95,7 @@ export class RagOntologyProposeEntitiesExecutor {
       entityTypes?: EntityTypeDecl[];
     }>({
       apiKey: ctx.inputs.apiKey,
+      signal: ctx.abortSignal,
       systemPrompt:
         'Propose ontology entity types for a document collection. Return JSON {"entityTypes":[{"id","parent","description","identity"}]}. Prefer existing schema ids when possible.',
       userPrompt: JSON.stringify({ schema, sample }, null, 2),

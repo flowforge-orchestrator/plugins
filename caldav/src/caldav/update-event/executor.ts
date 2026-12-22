@@ -149,6 +149,7 @@ export class CaldavUpdateEventExecutor {
     }
     await caldavFromInputs(
       resolveCaldavConfig(ctx.inputs as unknown as Record<string, unknown>),
+      ctx.abortSignal,
     ).updateEvent({
       eventUrl: i.eventUrl,
       summary: i.summary,

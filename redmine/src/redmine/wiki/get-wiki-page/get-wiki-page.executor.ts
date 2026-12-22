@@ -89,7 +89,11 @@ export class RedmineGetWikiPageExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     const { baseUrl, apiKey, projectId, pageName, include } = ctx.inputs;
 
-    const client = new RedmineClient({ baseUrl, apiKey });
+    const client = new RedmineClient({
+      baseUrl,
+      apiKey,
+      signal: ctx.abortSignal,
+    });
 
     const query: Record<string, string | number | undefined> = {};
     if (include) query.include = include;

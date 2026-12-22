@@ -4,6 +4,7 @@ export type OllamaGenerateParams = {
   model: string;
   systemPrompt?: string;
   userPrompt: string;
+  signal?: AbortSignal;
 };
 
 export type OllamaGenerateResult = {
@@ -52,6 +53,7 @@ export class OllamaHttpService {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
+      signal: params.signal,
     });
 
     if (!res.ok) {

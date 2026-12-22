@@ -365,6 +365,7 @@ export class RagAgentTurnExecutor {
     if (planned.callModel) {
       const payload = await services.llm.completeJson<AgentTurnLlmPayload>({
         apiKey: ctx.inputs.apiKey ?? '',
+        signal: ctx.abortSignal,
         model: ctx.inputs.llmModel,
         baseUrl: ctx.inputs.llmBaseUrl,
         temperature: ctx.inputs.temperature,

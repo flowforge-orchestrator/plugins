@@ -118,6 +118,7 @@ export class RagEntityExtractExecutor {
       }>;
     }>({
       apiKey: ctx.inputs.apiKey,
+      signal: ctx.abortSignal,
       systemPrompt:
         'Extract up to 8 entity mentions. Return JSON {"mentions":[{"surface","typeId","chunkId","identityValues"}]}. typeId must be from schema entityTypes ids only.',
       userPrompt: JSON.stringify(

@@ -71,6 +71,7 @@ export class CaldavDeleteEventExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     await caldavFromInputs(
       resolveCaldavConfig(ctx.inputs as unknown as Record<string, unknown>),
+      ctx.abortSignal,
     ).deleteEvent(ctx.inputs.eventUrl);
     return { status: 'deleted' };
   }

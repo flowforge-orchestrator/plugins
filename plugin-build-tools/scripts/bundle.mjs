@@ -67,13 +67,15 @@ materializeHelpMarkdown(helpMarkdown);
 
 const rq = createRequire(join(root, 'package.json'));
 
-/** Nest microservices optional transports — keep as runtime require() (never hit for TCP-only). */
+/**
+ * Nest microservices optional transports — keep as runtime require() (never hit for TCP-only).
+ * ioredis is bundled: the SDK loads it through bullmq at startup.
+ */
 const lazyOptional = new Set([
   'amqplib',
   'amqp-connection-manager',
   'kafkajs',
   'mqtt',
-  'ioredis',
   'nats',
   '@grpc/grpc-js',
   '@grpc/proto-loader',
@@ -85,7 +87,7 @@ await esbuild.build({
   entryPoints: [join(dist, 'main.js')],
   bundle: true,
   platform: 'node',
-  target: 'node22',
+  target: 'node24',
   format: 'cjs',
   outfile: join(dist, 'run.cjs'),
   sourcemap: false,

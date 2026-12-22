@@ -38,6 +38,8 @@ import { CliAgentManifestBuilder } from './cli-agent-manifest.builder';
         pluginDescription:
           'Взаимозаменяемые CLI coding agents в одноразовых Docker-контейнерах.',
         pluginVariables: [],
+        // An agent container may take up to 2 GB (MEMORY_BYTES).
+        concurrency: 4,
         getExecutors: () => getCliAgentExecutors(),
         notifyStepStarted: buildExecutorStepAckNotifierFromEnv(),
         nodeTypePrefix: 'plugin.cli-agent.',

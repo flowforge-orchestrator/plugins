@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 export type JiraClientConfig = {
   baseUrl: string;
   token: string;
+  signal?: AbortSignal;
 };
 
 @Injectable()
@@ -35,6 +36,7 @@ export class JiraClient {
         'Content-Type': 'application/json',
       },
       body: opts?.body ? JSON.stringify(opts.body) : undefined,
+      signal: this.config.signal,
     });
 
     if (!res.ok) {

@@ -77,6 +77,7 @@ export class CaldavGetEventExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     const event = await caldavFromInputs(
       resolveCaldavConfig(ctx.inputs as unknown as Record<string, unknown>),
+      ctx.abortSignal,
     ).getEvent(ctx.inputs.eventUrl);
     if (!event) {
       return { status: 'not_found', eventJson: '' };

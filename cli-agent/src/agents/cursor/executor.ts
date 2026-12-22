@@ -4,6 +4,7 @@ import {
   CursorInputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { cursorAdapter } from './adapter';
 
@@ -20,6 +21,10 @@ import { cursorAdapter } from './adapter';
 })
 export class CursorCliAgentExecutor {
   execute(ctx: ExecContext<CursorInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(cursorAdapter, ctx.inputs);
+    return executeCliAgent(
+      cursorAdapter,
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }

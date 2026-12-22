@@ -38,6 +38,9 @@ import { getExecutionExecutors } from './execution/executors.index';
         pluginDescription:
           'Код в песочнице, edge-функция и одноразовый контейнер без сети.',
         pluginVariables: [],
+        // JavaScript runs synchronously for up to 30 s and blocks lease renewal.
+        // Three such steps in a row still fit into the two-minute lease.
+        concurrency: 3,
         getExecutors: () => getExecutionExecutors(),
         notifyStepStarted: buildExecutorStepAckNotifierFromEnv(),
         nodeTypePrefix: 'plugin.execution.',

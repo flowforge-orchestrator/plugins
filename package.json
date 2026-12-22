@@ -4,7 +4,7 @@
   "description": "Conveyor external plugin processes (workspace root)",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "workspaces": [
     "plugin-build-tools",
@@ -20,7 +20,7 @@
     "cli-agent"
   ],
   "overrides": {
-    "@kosolapus/plugin-ts-sdk": "0.0.10"
+    "@kosolapus/plugin-ts-sdk": "0.0.11"
   },
   "scripts": {
     "build:all": "npm run build --workspaces --if-present",
