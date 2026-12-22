@@ -2,6 +2,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { stringify } from 'csv-stringify';
 import { IsArray, IsOptional, IsString } from 'class-validator';
+import { Type } from 'class-transformer';
 import { ExecContext, Executor, FieldDecorator } from '@kosolapus/plugin-ts-sdk';
 import { publicationPullEndpointFromEnv } from '../getUrlFromEnv';
 import help from './help.md';
@@ -16,7 +17,9 @@ function resolvePath(basePath: string, relativePath: string): string {
 }
 
 class InputDto {
+  // Без явного типа SDK приводит каждую строку к типу поля — Array.
   @IsArray()
+  @Type(() => Object)
   @FieldDecorator({
     type: 'keyvalue',
     label: 'Строки',

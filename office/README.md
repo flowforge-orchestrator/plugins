@@ -44,6 +44,12 @@ office/
 npm run build -w @conveyor/plugin-office
 ```
 
+**Тесты:**
+
+```bash
+npm test -w @conveyor/plugin-office
+```
+
 **Docker:** сервис `office`, порт **9411** ([`docker-compose.yml`](../docker-compose.yml)).
 
 **Зависимости:** `exceljs`, `csv-parse` / `csv-stringify`, `mammoth` (DOCX) — см. `package.json`.
