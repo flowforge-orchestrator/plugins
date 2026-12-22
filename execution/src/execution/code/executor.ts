@@ -7,6 +7,7 @@ import {
 } from '@kosolapus/plugin-ts-sdk';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
 import { executeCode } from '../code.logic';
+import { cancellableRunner } from '../docker-runner';
 
 class InputDto {
   @IsOptional()
@@ -85,6 +86,6 @@ class OutputDto {
 })
 export class ExecutionCodeExecutor {
   execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
-    return executeCode(ctx.inputs);
+    return executeCode(ctx.inputs, cancellableRunner(ctx.abortSignal));
   }
 }

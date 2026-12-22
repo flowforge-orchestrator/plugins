@@ -4,6 +4,7 @@ import {
   CliAgentOutputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { claudeCodeAdapter } from './adapter';
 
@@ -20,6 +21,10 @@ import { claudeCodeAdapter } from './adapter';
 })
 export class ClaudeCodeCliAgentExecutor {
   execute(ctx: ExecContext<ClaudeCodeInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(claudeCodeAdapter, ctx.inputs);
+    return executeCliAgent(
+      claudeCodeAdapter,
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }

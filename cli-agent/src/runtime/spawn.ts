@@ -86,6 +86,11 @@ export async function runContainer(
 
 export const defaultSpawnRunner: SpawnRunner = runContainer;
 
+/** Runner whose container is killed when the step is cancelled. */
+export function cancellableRunner(signal?: AbortSignal): SpawnRunner {
+  return (spec, timeoutMs) => runContainer(spec, timeoutMs, signal);
+}
+
 async function ensureImage(image: string): Promise<void> {
   const inspect = await dockerRaw('GET', `/images/${encodeURIComponent(image)}/json`);
   if (inspect.status === 200) {

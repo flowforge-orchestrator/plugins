@@ -4,6 +4,7 @@ import {
   CliAgentOutputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { gooseAdapter } from './adapter';
 
@@ -20,6 +21,10 @@ import { gooseAdapter } from './adapter';
 })
 export class GooseCliAgentExecutor {
   execute(ctx: ExecContext<CliAgentInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(gooseAdapter, ctx.inputs);
+    return executeCliAgent(
+      gooseAdapter,
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }

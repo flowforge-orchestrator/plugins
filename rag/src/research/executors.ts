@@ -465,6 +465,7 @@ export class RagSlotProposeExecutor {
     try {
       const payload = await services.llm.completeJson<{ proposals?: unknown }>({
         apiKey: ctx.inputs.apiKey ?? '',
+        signal: ctx.abortSignal,
         model: ctx.inputs.llmModel,
         baseUrl: ctx.inputs.llmBaseUrl,
         runId: ctx.runId,
@@ -560,6 +561,7 @@ export class RagSlotCriticExecutor {
     try {
       const payload = await services.llm.completeJson<{ verdicts?: unknown }>({
         apiKey: ctx.inputs.apiKey ?? '',
+        signal: ctx.abortSignal,
         model: ctx.inputs.llmModel,
         baseUrl: ctx.inputs.llmBaseUrl,
         runId: ctx.runId,
@@ -651,6 +653,7 @@ export class RagSynthesizeExecutor {
     try {
       const payload = await services.llm.completeJson<{ answer?: string }>({
         apiKey: ctx.inputs.apiKey ?? '',
+        signal: ctx.abortSignal,
         model: ctx.inputs.llmModel,
         baseUrl: ctx.inputs.llmBaseUrl,
         runId: ctx.runId,

@@ -130,23 +130,29 @@ export class HuggingfaceInferenceExecutor {
 
     try {
       if (task === 'textToSpeech') {
-        const blob = await hfTextToSpeech({
-          accessToken,
-          model,
-          provider: providerArg,
-          inputs: text,
-        });
+        const blob = await hfTextToSpeech(
+          {
+            accessToken,
+            model,
+            provider: providerArg,
+            inputs: text,
+          },
+          { signal: ctx.abortSignal },
+        );
         const base64 = await blobToBase64(blob);
         return { result: base64, status: 'ok' };
       }
 
       if (task === 'textToImage') {
-        const blob = await hfTextToImage({
-          accessToken,
-          model,
-          provider: providerArg,
-          inputs: text,
-        });
+        const blob = await hfTextToImage(
+          {
+            accessToken,
+            model,
+            provider: providerArg,
+            inputs: text,
+          },
+          { signal: ctx.abortSignal },
+        );
         const base64 = await blobToBase64(blob as unknown as Blob);
         return { result: base64, status: 'ok' };
       }
@@ -154,7 +160,7 @@ export class HuggingfaceInferenceExecutor {
       if (task === 'textToAudio') {
         const data = await hfRequest<Blob | ArrayBuffer>(
           { accessToken, model, provider: providerArg, inputs: text },
-          { task: 'text-to-audio' },
+          { task: 'text-to-audio', signal: ctx.abortSignal },
         );
         if (data instanceof Blob) {
           const base64 = await blobToBase64(data);
@@ -172,12 +178,15 @@ export class HuggingfaceInferenceExecutor {
       }
 
       if (task === 'textToVideo') {
-        const blob = await hfTextToVideo({
-          accessToken,
-          model,
-          provider: providerArg,
-          inputs: text,
-        });
+        const blob = await hfTextToVideo(
+          {
+            accessToken,
+            model,
+            provider: providerArg,
+            inputs: text,
+          },
+          { signal: ctx.abortSignal },
+        );
         const base64 = await blobToBase64(blob as unknown as Blob);
         return { result: base64, status: 'ok' };
       }

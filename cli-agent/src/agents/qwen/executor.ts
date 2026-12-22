@@ -4,6 +4,7 @@ import {
   CliAgentOutputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { qwenAdapter } from './adapter';
 
@@ -20,6 +21,10 @@ import { qwenAdapter } from './adapter';
 })
 export class QwenCliAgentExecutor {
   execute(ctx: ExecContext<CliAgentInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(qwenAdapter, ctx.inputs);
+    return executeCliAgent(
+      qwenAdapter,
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }

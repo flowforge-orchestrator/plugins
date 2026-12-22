@@ -187,6 +187,7 @@ export class RagRerankExecutor {
           query: ctx.inputs.query,
           hits: candidates,
           apiKey: ctx.inputs.apiKey ?? '',
+          signal: ctx.abortSignal,
           runId: ctx.runId,
           systemPrompt: buildRerankSystemPrompt(),
           userPrompt: buildRerankUserPrompt({

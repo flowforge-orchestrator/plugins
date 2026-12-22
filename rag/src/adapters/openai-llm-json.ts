@@ -1,5 +1,6 @@
 import type { LlmCompleteOptions, LlmJson } from '../internal/interfaces';
 import { loadRagRuntimeConfig } from '../internal/env-config';
+import { anySignal } from '../internal/any-signal';
 import { noteChatLlm, usageFromLlmPayload } from '../internal/chat-metrics';
 
 export function extractJsonObject(text: string): unknown {
@@ -67,12 +68,13 @@ export class OpenAiCompatibleLlmJson implements LlmJson {
     const timeoutMs = Number(process.env.LLM_TIMEOUT_MS ?? '180000');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const signal = anySignal(controller.signal, input.signal);
     try {
       if (preferOllamaNative(baseUrl)) {
         const res = await fetch(`${ollamaRoot(baseUrl)}/api/chat`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
+          signal,
           body: JSON.stringify({
             model,
             stream: false,
@@ -121,7 +123,7 @@ export class OpenAiCompatibleLlmJson implements LlmJson {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(body),
-        signal: controller.signal,
+        signal,
       });
       if (!res.ok) {
         throw new Error(`LLM API HTTP ${res.status}: ${await res.text()}`);

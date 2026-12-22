@@ -192,6 +192,7 @@ export class RagSearchQueryExecutor {
     const embedded = await services.embedder.embed(
       [ctx.inputs.query],
       ctx.inputs.embeddingApiKey ?? '',
+      ctx.abortSignal,
     );
     const dense = await services.vectors.search({
       collectionId: ctx.inputs.collectionId,

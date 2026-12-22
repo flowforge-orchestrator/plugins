@@ -89,6 +89,7 @@ export class RagExtractExecutor {
       documentText: ctx.inputs.documentText,
       documentUrl: ctx.inputs.documentUrl,
       docId: ctx.inputs.docId,
+      signal: ctx.abortSignal,
     });
     return {
       blocks: toJsonPort(blocks),

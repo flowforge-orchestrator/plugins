@@ -15,6 +15,7 @@ export interface DocumentParser {
     documentText?: string;
     documentUrl?: string;
     docId: string;
+    signal?: AbortSignal;
   }): Promise<{ blocks: DocBlock[]; pageCoverage: number }>;
 }
 
@@ -37,7 +38,11 @@ export interface Chunker {
 }
 
 export interface Embedder {
-  embed(texts: string[], apiKey: string): Promise<{
+  embed(
+    texts: string[],
+    apiKey: string,
+    signal?: AbortSignal,
+  ): Promise<{
     vectors: number[][];
     model: string;
     dimensions: number;
@@ -54,6 +59,7 @@ export type LlmCompleteOptions = {
   temperature?: number;
   maxTokens?: number;
   runId?: string;
+  signal?: AbortSignal;
 };
 
 export interface LlmJson {
@@ -68,6 +74,7 @@ export interface Reranker {
     systemPrompt: string;
     userPrompt: string;
     runId?: string;
+    signal?: AbortSignal;
   }): Promise<unknown>;
 }
 

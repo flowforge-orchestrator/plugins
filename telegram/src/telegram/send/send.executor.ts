@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import { IsOptional, IsString, MinLength } from 'class-validator';
 import {
   ExecContext,
@@ -115,16 +116,23 @@ export class TelegramSendExecutor {
     }
     let lastFailureDetail = '';
     for (let attempt = 1; attempt <= this.maxAttempts; attempt++) {
-      const once: SendOnceResult = await this.executeSendOnce(url, body);
+      const once: SendOnceResult = await this.executeSendOnce(
+        url,
+        body,
+        ctx.abortSignal,
+      );
       if (once.success) {
         return {
           result: once.payload,
           status: 'ok',
         };
       }
+      ctx.abortSignal?.throwIfAborted();
       lastFailureDetail = once.detail;
       if (attempt < this.maxAttempts) {
-        await this.delay(this.retryDelayMs);
+        await delay(this.retryDelayMs, undefined, {
+          signal: ctx.abortSignal,
+        });
       }
     }
     throw new Error(
@@ -132,13 +140,10 @@ export class TelegramSendExecutor {
     );
   }
 
-  private async delay(milliseconds: number): Promise<void> {
-    await new Promise((resolve) => setTimeout(resolve, milliseconds));
-  }
-
   private async executeSendOnce(
     url: string,
     body: Record<string, unknown>,
+    signal?: AbortSignal,
   ): Promise<SendOnceResult> {
     let res: Response;
     try {
@@ -146,6 +151,7 @@ export class TelegramSendExecutor {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
+        signal,
       });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);

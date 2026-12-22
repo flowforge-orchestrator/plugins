@@ -60,7 +60,11 @@ export class RedmineTrackersListExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     const { baseUrl, apiKey } = ctx.inputs;
 
-    const client = new RedmineClient({ baseUrl, apiKey });
+    const client = new RedmineClient({
+      baseUrl,
+      apiKey,
+      signal: ctx.abortSignal,
+    });
 
     const { data, status, text } = await client.get<{
       trackers?: Record<string, unknown>[];

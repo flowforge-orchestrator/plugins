@@ -126,6 +126,7 @@ export async function runAgentFactory(
   inputs: AgentFactoryInputDto,
   hub: A2aHub,
   runner: FactoryRunner = runContainer,
+  signal?: AbortSignal,
 ): Promise<AgentFactoryOutputDto> {
   const task = (inputs.task ?? '').trim();
   if (!task) return unsupported('task is empty');
@@ -170,7 +171,7 @@ export async function runAgentFactory(
   const session = new A2aSession(limits, launcher);
   const unregister = hub.register(session);
   try {
-    const result = await session.run(orchestrator, task);
+    const result = await session.run(orchestrator, task, signal);
     return {
       text: result.text,
       status: result.status,

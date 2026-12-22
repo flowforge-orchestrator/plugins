@@ -156,6 +156,7 @@ export class CaldavCreateEventExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     const created = await caldavFromInputs(
       resolveCaldavConfig(ctx.inputs as unknown as Record<string, unknown>),
+      ctx.abortSignal,
     ).createEvent({
       calendarUrl: ctx.inputs.calendarUrl,
       calendarName: ctx.inputs.calendarName,

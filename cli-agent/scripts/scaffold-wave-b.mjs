@@ -155,6 +155,7 @@ import {
   CliAgentOutputDto,
 } from '../../contract/cli-agent.io';
 import { publicationPullEndpointFromEnv } from '../../getUrlFromEnv';
+import { cancellableRunner } from '../../runtime/spawn';
 import { executeCliAgent } from '../execute';
 import { ${adapter} } from './adapter';
 
@@ -171,7 +172,11 @@ import { ${adapter} } from './adapter';
 })
 export class ${cls} {
   execute(ctx: ExecContext<CliAgentInputDto>): Promise<CliAgentOutputDto> {
-    return executeCliAgent(${adapter}, ctx.inputs);
+    return executeCliAgent(
+      ${adapter},
+      ctx.inputs,
+      cancellableRunner(ctx.abortSignal),
+    );
   }
 }
 `;

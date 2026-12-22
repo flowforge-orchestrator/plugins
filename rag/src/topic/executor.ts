@@ -194,6 +194,7 @@ export class RagTopicExecutor {
         const services = getRagServices();
         const payload = await services.llm.completeJson<unknown>({
           apiKey: ctx.inputs.apiKey ?? '',
+          signal: ctx.abortSignal,
           model: ctx.inputs.llmModel,
           baseUrl: ctx.inputs.llmBaseUrl,
           temperature: ctx.inputs.temperature,

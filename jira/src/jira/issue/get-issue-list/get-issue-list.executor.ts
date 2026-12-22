@@ -30,6 +30,7 @@ export class GetIssuesExecutor {
     const client = new JiraClient({
       baseUrl: context.inputs.baseUrl,
       token: context.inputs.token,
+      signal: context.abortSignal,
     });
 
     const issueService = new IssueService(client);

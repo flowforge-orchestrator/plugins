@@ -46,6 +46,8 @@ Enable the plugin for the workspace. Shared ports: **task**, **llmConfig**, **mc
 
 Package `@conveyor/plugin-cli-agent`, `pluginId` `cli-agent`. Sources live under `src/`. Build and test from `cli-agent`: `npm test`, then `npm run build`. Sidecar service `cli-agent` listens on TCP **9416** in `docker-compose.yml` and publishes the A2A hub on **9419**. The sidecar mounts `/var/run/docker.sock`. Workspace binds require `CLI_AGENT_WORKSPACE_ROOT`. Sample environment is `env.example`.
 
+The process executes four steps at once (`EXECUTOR_CONCURRENCY`); an agent container may take up to 2 GB, and an A2A factory step starts several of them. When a run is cancelled, its agent containers are killed and removed.
+
 Folder and process bootstrap (after executors are published): `scripts/create-cli-agent-processes.mjs` and `docs/processes.md`.
 
 Cell smoke against collection `chuk_i_gek` (one published-cell start per question, answers scored to the marked option): `npm run smoke:cell -w @conveyor/plugin-cli-agent`. Open-source agents use `gemma4:12b-mlx` via Ollama (`aider` uses `provider=custom` and `openai/gemma4:12b-mlx`). Proprietary agents take `SMOKE_MODEL_CLAUDE_CODE`, `SMOKE_MODEL_CODEX`, `SMOKE_MODEL_CURSOR`, and `SMOKE_MODEL_ZAI`. Live polls need `CONVEYOR_API_TOKEN`. Rows are written to `.smoke-chuk-gek/results.json`.

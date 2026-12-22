@@ -94,6 +94,7 @@ export class RagOntologyProposeRelationsExecutor {
       relationTypes?: RelationTypeDecl[];
     }>({
       apiKey: ctx.inputs.apiKey,
+      signal: ctx.abortSignal,
       systemPrompt:
         'Propose relation types. Return JSON {"relationTypes":[{"id","from":[],"to":[],"description"}]}. from/to must use provided entity type ids only.',
       userPrompt: JSON.stringify(

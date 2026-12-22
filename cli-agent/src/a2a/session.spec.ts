@@ -61,6 +61,7 @@ function team(
 }
 
 function untilAborted(signal: AbortSignal): Promise<string> {
+  if (signal.aborted) return Promise.resolve('aborted');
   return new Promise((resolve) =>
     signal.addEventListener('abort', () => resolve('aborted'), { once: true }),
   );
@@ -75,6 +76,24 @@ describe('A2aSession', () => {
     assert.equal(launches.length, 1);
     assert.equal(result.meta.totals.agents, 1);
     assert.deepEqual(result.meta.calls.map((c) => c.kind), ['result']);
+  });
+
+  it('cancels the whole team when the step is cancelled', async () => {
+    const cancel = new AbortController();
+    const { session, launches } = team({
+      a1: async (call, launch) => {
+        void call('spawn', { agent: 'opencode', task: 'long work' }).catch(() => undefined);
+        return untilAborted(launch.signal);
+      },
+      a2: async (_call, launch) => {
+        cancel.abort();
+        return untilAborted(launch.signal);
+      },
+    });
+    const result = await session.run('hermes', 'long task', cancel.signal);
+    assert.equal(result.status, 'error');
+    assert.equal(launches.length, 2);
+    assert.ok(launches.every((launch) => launch.signal.aborted));
   });
 
   it('prepends team instructions and the task to the agent prompt', async () => {

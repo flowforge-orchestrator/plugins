@@ -69,6 +69,7 @@ export class CaldavListCalendarsExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     const calendars = await caldavFromInputs(
       resolveCaldavConfig(ctx.inputs as unknown as Record<string, unknown>),
+      ctx.abortSignal,
     ).listCalendars();
     return {
       count: calendars.length,

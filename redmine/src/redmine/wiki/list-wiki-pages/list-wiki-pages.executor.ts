@@ -70,7 +70,11 @@ export class RedmineListWikiPagesExecutor {
   async execute(ctx: ExecContext<InputDto>): Promise<OutputDto> {
     const { baseUrl, apiKey, projectId } = ctx.inputs;
 
-    const client = new RedmineClient({ baseUrl, apiKey });
+    const client = new RedmineClient({
+      baseUrl,
+      apiKey,
+      signal: ctx.abortSignal,
+    });
 
     const path = `/projects/${encodeURIComponent(projectId)}/wiki/index.json`;
     const { data, status, text } = await client.get<{

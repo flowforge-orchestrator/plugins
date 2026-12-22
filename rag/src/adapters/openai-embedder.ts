@@ -5,6 +5,7 @@ export class OpenAiCompatibleEmbedder implements Embedder {
   async embed(
     texts: string[],
     apiKey: string,
+    signal?: AbortSignal,
   ): Promise<{
     vectors: number[][];
     model: string;
@@ -32,6 +33,7 @@ export class OpenAiCompatibleEmbedder implements Embedder {
         model: cfg.embeddingModel,
         input: texts,
       }),
+      signal,
     });
     if (!res.ok) {
       const body = await res.text();

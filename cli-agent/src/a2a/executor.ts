@@ -27,6 +27,6 @@ export class AgentFactoryExecutor {
       const reason = `a2a hub failed to start: ${error instanceof Error ? error.message : String(error)}`;
       return { text: reason, status: 'error', meta: JSON.stringify({ version: 1, error: reason }) };
     }
-    return runAgentFactory(ctx.inputs, hub);
+    return runAgentFactory(ctx.inputs, hub, undefined, ctx.abortSignal);
   }
 }

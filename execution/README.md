@@ -22,4 +22,6 @@ Enable the plugin for the workspace. **language**, **source**, **timeoutMs**, **
 
 Package `@conveyor/plugin-execution`, `pluginId` `execution`. Sources live under `src/execution`. Build and test from `plugins/execution`: `npm test`, then `npm run build`. The `docker-compose.yml` service is `execution`, TCP port **9415**. Python, shell, and the container node talk to the Docker Engine API on `/var/run/docker.sock`. Sample environment is `env.example`.
 
+The process executes three steps at once (`EXECUTOR_CONCURRENCY`). JavaScript steps are synchronous and may run for 30 seconds each, so a larger value risks losing the two-minute step lease. When a run is cancelled, its container is killed and removed.
+
 After a rebuild: disable and remove the plugin in the UI as an administrator, restart the sidecar, then enable it again as the workspace user. Confirm `publicationVersion` in the sidecar log and `plugin_publication_committed` for `execution` in plugin-manager.

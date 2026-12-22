@@ -8,6 +8,7 @@
 export type RedmineClientConfig = {
   baseUrl: string;
   apiKey: string;
+  signal?: AbortSignal;
 };
 
 export class RedmineClient {
@@ -40,6 +41,7 @@ export class RedmineClient {
         Accept: 'application/json',
       },
       body: opts?.body ? JSON.stringify(opts.body) : undefined,
+      signal: this.config.signal,
     });
 
     const text = await res.text();
