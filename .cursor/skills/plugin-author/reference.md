@@ -3,6 +3,7 @@
 ## Publication types
 
 - **Executors** — `executors[]` + batch pull TCP → `example-plugin/src/patterns/executor-echo/`, `example-batch.source.ts`, `app.module.ts`
+- **File executors** — `type: 'file'` ports + `ctx.files` → `example-plugin/src/patterns/executor-file/`
 - **Static** — `staticAssets[]`; PM fetches by manifest URL → [custom-ui/](example-plugin/src/patterns/custom-ui/) or stub `static-ui/`
 - **Forms** — `ui.forms[]` → `assetKey` → [custom-ui/](example-plugin/src/patterns/custom-ui/)
 - **Widgets** — `executors[].requiredTemplateKeys[]` → [custom-ui/](example-plugin/src/patterns/custom-ui/) or stub `widget/`
@@ -90,6 +91,7 @@ Build: `copy:help` + `conveyorPluginBuild.helpMarkdown` in plugin `package.json`
 - **Optional link:** `canBePort: true`, `isPort: false`
 - **Node config:** `static: true`
 - **Secret:** `type: 'ref'`, `secretKind`
+- **File:** `type: 'file'`, DTO field typed `FileRef` with `@IsObject()`
 
 ## Widgets
 
@@ -113,9 +115,31 @@ Common failures: form not found (plugin disabled / wrong form-id); no host (comp
 
 Fragment sources: `ui-manifest.fragment.ts`, `build-ui.script.fragment.mjs`, `form-launch.component.fragment.ts` in the same folder.
 
-## File uploads from plugins
+## Step queue and cancellation
 
-If executor uploads binaries via platform API (e.g. `POST /internal/diagram/{id}/files` with base64):
+The plugin takes steps from the platform queue itself, so replicas share the load and queued steps survive a restart.
+
+- **`EXECUTOR_CONCURRENCY`** (or `concurrency` in `BULK_EXECUTOR_ROUTER_OPTIONS`; the env value wins) — steps executed at once, default 20. Use 1–4 when a step takes much memory, CPU or a container.
+- **`ctx.abortSignal`** fires when the run is cancelled. Pass it to `fetch`, `spawn`, `pipeline`; combine with your own timeout through `AbortSignal.any`. Stop retry loops with `ctx.abortSignal?.throwIfAborted()`.
+- **Lease:** the process renews its steps in the background. A step silent for two minutes fails or is retried, so move long synchronous work to a child process or worker thread.
+- **SIGTERM:** the plugin finishes the steps it has started. Give the container a stop timeout not shorter than the longest step (`stop_grace_period`, `terminationGracePeriodSeconds`).
+- **`EXECUTOR_DELIVERY=push`** returns the old delivery to the TCP port. `ctx.files` does not work with it, nor on a platform without the queue (before 2026.12.23).
+
+## Files
+
+A `file` port carries a `FileRef` (`storageId`, `originalName`, `mimeType`, `size`), never the content. Reference: `example-plugin/src/patterns/executor-file/`.
+
+- `ctx.files.open(ref)` — content as a stream; a broken connection resumes from the same byte.
+- `ctx.files.save(content, { name, mimeType })` — saves a stream, buffer or string and returns a `FileRef` for the output. A stream is not resent after a break; a buffer, a string and `saveFromDisk` are.
+- `ctx.files.toDisk(ref)`, `tempPath(name)`, `saveFromDisk(path, label)` — for programs that need a path. Temporary files are removed after the step; the disk must hold the files of all concurrent steps.
+- The plugin needs network access to file-service. The platform issues the address and access for each step; outside the platform network set `FILE_SERVICE_PLUGIN_URL` on runtime-control-plane.
+- `files` is required in `ExecContext`. In tests pass a `StepFiles` stub, or `new UnavailableStepFiles()` when the executor does not touch files.
+
+Upgrading from 0.0.10: the input used to hold the content (up to 10 MB). Replace `ctx.inputs.file.data` with `ctx.files.open(ctx.inputs.file)`.
+
+## File uploads through the platform API
+
+Prefer `ctx.files`. If an executor still uploads binaries via platform API (e.g. `POST /internal/diagram/{id}/files` with base64):
 
 | Env | Service | Role |
 |-----|---------|------|
@@ -133,7 +157,7 @@ Opaque blob only when domain is intentionally unstructured; document in help.
 ## Tests
 
 - Logic in `*.logic.ts`
-- `*.executor.spec.ts`: jest, no Nest bootstrap
+- `*.executor.spec.ts`: jest, no Nest bootstrap; a hand-built `ExecContext` needs `files`
 - ≥1 spec per new executor
 
 ## Presets

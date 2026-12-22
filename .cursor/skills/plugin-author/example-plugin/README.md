@@ -4,11 +4,12 @@ Reference tree for **plugin-author**. Copy into target plugin directory.
 
 ## Purpose
 
-Minimal plugin with one echo executor, static UI, widget pattern, and preset sync. Template for wiring (batch source, manifest builder, AppModule); not listed in workspace `package.json`.
+Minimal plugin with an echo executor, a file executor, static UI, widget pattern, and preset sync. Template for wiring (batch source, manifest builder, AppModule); not listed in workspace `package.json`.
 
 ## Nodes
 
 - `plugin.example.echo` — Example: echo
+- `plugin.example.gzip` — Example: gzip file (`ctx.files`)
 
 ## For developers
 
@@ -16,6 +17,7 @@ Minimal plugin with one echo executor, static UI, widget pattern, and preset syn
 - `src/example-manifest.builder.ts` — manifest
 - `src/app.module.ts` — Nest wiring
 - `src/patterns/executor-echo/` — executor + help + spec
+- `src/patterns/executor-file/` — `file` input and output through `ctx.files`, cancellation, spec with a `StepFiles` stub
 - `src/patterns/custom-ui/` — forms, widgets, islands (full cycle)
 - `src/patterns/static-ui/`, `widget/` — stub manifests
 - `presets/` — preset JSON + sync script

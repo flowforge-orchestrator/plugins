@@ -23,7 +23,7 @@ export class ExampleManifestBuilder implements PluginManifestOnInitBuilder {
       publicationVersion:
         process.env.PLUGIN_PUBLICATION_VERSION?.trim() ?? '0.0.1',
       label: 'Example',
-      description: 'Reference plugin for plugin-author skill (echo executor).',
+      description: 'Reference plugin for plugin-author skill (echo and file executors).',
       variables: [],
       staticAssets: [],
       executors: entries.map((e) => ({ nodeType: e.nodeType })),
